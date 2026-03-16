@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shivam Creation | Learning Platform</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0b0f19;
+color:white;
+}
+
+header{
+background:linear-gradient(90deg,#ff512f,#dd2476);
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+background:#111827;
+padding:10px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+text-align:center;
+padding:60px 20px;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.section{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1f2937;
+border-radius:10px;
+padding:20px;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.btn{
+background:#22c55e;
+padding:10px 18px;
+border-radius:6px;
+color:white;
+text-decoration:none;
+display:inline-block;
+margin-top:10px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:6px;
+}
+
+.login{
+text-align:center;
+margin-top:20px;
+}
+
+iframe{
+width:100%;
+max-width:700px;
+height:380px;
+border-radius:10px;
+}
+
+.admin{
+display:none;
+background:#111827;
+padding:20px;
+border-radius:10px;
+margin-top:30px;
+}
+
+footer{
+text-align:center;
+background:#111827;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>Shivam Creation</header>
+
+<nav>
+
+<a href="#">Home</a>
+<a href="#courses">Courses</a>
+<a href="#videos">Videos</a>
+<a href="#pdf">PDF</a>
+
+</nav>
+
+<section class="hero">
+
+<h1>Welcome To Shivam Creation</h1>
+
+<p>Learn YouTube, AI Content Creation and Video Editing</p>
+
+</section>
+
+<div class="login">
+
+<h3>Student Login</h3>
+
+<input id="user" placeholder="username">
+
+<input id="pass" type="password" placeholder="password">
+
+<br>
+
+<button class="btn" onclick="signup()">Signup</button>
+
+<button class="btn" onclick="login()">Login</button>
+
+<p id="status"></p>
+
+</div>
+
+<section id="courses" class="section">
+
+<h2>Popular Courses</h2>
+
+<div class="cards" id="courseList">
+
+<div class="card">
+
+<h3>YouTube Growth</h3>
+
+<p>Start channel from zero</p>
+
+<a class="btn">Watch</a>
+
+</div>
+
+<div class="card">
+
+<h3>Mobile Video Editing</h3>
+
+<p>Edit professional videos</p>
+
+<a class="btn">Watch</a>
+
+</div>
+
+<div class="card">
+
+<h3>AI Video Creation</h3>
+
+<p>Create viral AI content</p>
+
+<a class="btn">Watch</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="videos" class="section">
+
+<h2>Course Video</h2>
+
+<center>
+
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+
+</center>
+
+</section>
+
+<section id="pdf" class="section">
+
+<h2>Course PDFs</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>YouTube Algorithm Guide</h3>
+
+<a class="btn">Download</a>
+
+</div>
+
+<div class="card">
+
+<h3>Editing Notes</h3>
+
+<a class="btn">Download</a>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="section admin" id="adminPanel">
+
+<h2>Admin Dashboard</h2>
+
+<input id="courseName" placeholder="New Course Name">
+
+<button class="btn" onclick="addCourse()">Add Course</button>
+
+<div id="adminCourses"></div>
+
+</div>
+
+<footer>
+
+© 2026 Shivam Creation Learning Platform
+
+</footer>
+
+<script>
+
+function signup(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+localStorage.setItem("user",u)
+localStorage.setItem("pass",p)
+
+document.getElementById("status").innerText="Signup successful"
+
+}
+
+function login(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(localStorage.getItem("user")==u && localStorage.getItem("pass")==p){
+
+document.getElementById("status").innerText="Login success"
+
+if(u=="admin"){
+
+document.getElementById("adminPanel").style.display="block"
+
+}
+
+}
+
+else{
+
+document.getElementById("status").innerText="Wrong login"
+
+}
+
+}
+
+function addCourse(){
+
+let name=document.getElementById("courseName").value
+
+let div=document.createElement("div")
+
+div.innerHTML="<p>"+name+"</p>"
+
+document.getElementById("adminCourses").appendChild(div)
+
+}
+
+</script>
+
+</body>
+
+</html>
